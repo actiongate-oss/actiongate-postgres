@@ -1,0 +1,65 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "actiongate-postgres"
+version = "0.1.0"
+description = "Shared PostgreSQL store adapter for ActionGate, BudgetGate, RuleGate, and AuditGate"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.12"
+authors = [{ name = "actiongate-oss" }]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3.12",
+    "Typing :: Typed",
+]
+dependencies = [
+    "psycopg[pool]>=3.1",
+]
+
+[project.optional-dependencies]
+actiongate = ["actiongate>=0.2"]
+budgetgate = ["budgetgate>=0.2"]
+rulegate = ["rulegate>=0.2"]
+auditgate = ["auditgate>=0.2"]
+all = [
+    "actiongate>=0.2",
+    "budgetgate>=0.2",
+    "rulegate>=0.2",
+    "auditgate>=0.2",
+]
+dev = [
+    "actiongate>=0.2",
+    "budgetgate>=0.2",
+    "rulegate>=0.2",
+    "auditgate>=0.2",
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+    "mypy>=1.10",
+    "ruff>=0.4",
+]
+
+[tool.mypy]
+strict = true
+python_version = "3.12"
+
+[[tool.mypy.overrides]]
+module = [
+    "actiongate.*",
+    "budgetgate.*",
+    "rulegate.*",
+]
+follow_untyped_imports = true
+
+[tool.ruff]
+target-version = "py312"
+line-length = 99
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
